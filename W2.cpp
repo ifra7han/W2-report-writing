@@ -17,7 +17,7 @@ class libraryitem {
     string getTitle() const { return title;} 
     string getItemid() const {return itemid;} 
 
-    virtual double calcfine (string dayslate) const = 0;
+    virtual double calcfine (int dayslate) const = 0;
 
     virtual ~libraryitem() {};
 };
@@ -26,7 +26,7 @@ class txtbook : public libraryitem {
     public: 
     txtbook (string title, string itemid): libraryitem (title, itemid){}
 
-    double calcfine (string dayslate) override {
+    double calcfine (int dayslate) const override {
         return dayslate*1.50;
     }
-}
+};
