@@ -19,5 +19,14 @@ class libraryitem {
 
     virtual double calcfine (string dayslate) const = 0;
 
-    virtual ~libraryitem() {}
+    virtual ~libraryitem() {};
+};
+
+class txtbook : public libraryitem {
+    public: 
+    txtbook (string title, string itemid): libraryitem (title, itemid){}
+
+    double calcfine (string dayslate) override {
+        return dayslate*1.50;
+    }
 }
