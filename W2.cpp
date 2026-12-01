@@ -30,3 +30,11 @@ class txtbook : public libraryitem {
         return dayslate*1.50;
     }
 };
+class refbook : public libraryitem {
+    public:
+    refbook (string title, string itemid) : libraryitem(title, itemid) {}
+
+    double calcfine (int dayslate) const override {
+        return dayslate*5.00;
+    }
+};
