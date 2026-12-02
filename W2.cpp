@@ -47,5 +47,24 @@ int main () {
     int daysLate;
 
     cout << "Select item:\n 1. Textbook\n 2. Reference book\n 3. Enter choice (1,2 or 3): " << endl;
+    cin >> choice;
 
+    cout << "Enter book title: " << endl;
+    cin >> ws;
+    getline(cin, title); 
+
+    cout << "Enter item id: " << endl;
+    cin >> title;
+
+    libraryItem* item = nullptr;
+
+    if (choice == 1)
+    {
+        item = new txtbook(title, id);
+    }
+    else {
+        item = new refBook(title, id);
+    }
+    
+    
 }
