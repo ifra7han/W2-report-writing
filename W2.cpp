@@ -43,13 +43,9 @@ int main () {
     cout << "--- SMART LIBRARY SYSTEM ---" << endl;
 
     int choice;
-    string title;
+    string title, id;
     int daysLate;
-    string id;
 
-    cout << "Selcet item: " << endl;
-    cout << "Textbook " << endl;
-    cout << "Reference book " << endl;
-    cout << "Enter choice " << endl;
+    cout << "Select item:\n 1. Textbook\n 2. Reference book\n 3. Enter choice (1,2 or 3): " << endl;
 
 }
