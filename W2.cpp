@@ -48,21 +48,24 @@ class refBook : public libraryItem {
 };
 
 //FUNCTIONAL PROGRAMMING:
-double calcFine(int daysLate, double dailyRate){
+//(Abstraction): Reusuable function for any type of book without showing all the calculation 
+double calcFine(int daysLate, double dailyRate){ //Pure function 1: the output depends only on input (parameters)
     if (daysLate <= 0)
     {
         return 0.0;
     }
     else{
-        return dailyRate*daysLate;
+        return dailyRate*daysLate; //this will calculate the fine for any type of book
     }
     
 }
-double calcFineTotal (const vector<int>& daysLateList, double dailyRate) {
+double calcFineTotal (const vector<int>& daysLateList, double dailyRate) { //Pure function 2: using a vector function
     double total = 0.0;
-    for (int days: daysLateList)
+    //using a range for loop to store the number of days 
+    //into its variable from the list of late days
+    for (int days: daysLateList) 
     {
-        total = total + calcFine(days, dailyRate);
+        total = total + calcFine(days, dailyRate); //calculated fine for each book will be added to the existing total
     }
     return total;
 }
