@@ -81,7 +81,7 @@ int main () {
     cin >> choice;
 
     cout << "Enter book title: " << endl;
-    cin >> ws;
+    cin >> ws; //Clears unnecessary new lines in the input buffers
     getline(cin, title); 
 
     cout << "Enter item id: " << endl;
@@ -89,9 +89,9 @@ int main () {
 
     libraryItem* item = nullptr;
 
-    if (choice == 1)
+    if (choice == 1) 
     {
-        item = new txtbook(title, id);
+        item = new txtbook(title, id); //(Polymorphism) Dynamically creating new object based on user input 
     }
     else {
         item = new refBook(title, id);
@@ -101,7 +101,7 @@ int main () {
     cout << "Item: " << item->getTitle() << "(ID: " << item->getItemid() << ")" << endl;
     cout << "Your calculated fine is: " << item->calcFine(daysLate) << endl;
 
-    delete item; 
+    delete item;  //Clears up memory
    
 
     
