@@ -96,6 +96,12 @@ int main () {
     else {
         item = new refBook(title, id);
     }
+
+    cout << "Calculation result (OOP)" << endl;
+    cout << "Item: " << item->getTitle() << "(ID: " << item->getItemid() << ")" << endl;
+    cout << "Your calculated fine is: " << item->calcFine(daysLate) << endl;
+
+    delete item; 
    
 
     
