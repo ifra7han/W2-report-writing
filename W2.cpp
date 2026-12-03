@@ -58,6 +58,15 @@ double calcFine(int daysLate, double dailyRate){
     }
     
 }
+double calcFineTotal (const vector<int>& daysLateList, double dailyRate) {
+    for (int days: daysLateList)
+    {
+        double total = 0.0;
+        total = total + calcFine(days, dailyRate);
+    }
+    return total;
+    
+}
 
 int main () {
     cout << "--- SMART LIBRARY SYSTEM ---" << endl;
