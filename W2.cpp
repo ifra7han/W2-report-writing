@@ -47,6 +47,18 @@ class refBook : public libraryItem {
     }
 };
 
+//FUNCTIONAL PROGRAMMING:
+double calcFine(int daysLate, double dailyRate){
+    if (daysLate <= 0)
+    {
+        return 0.0;
+    }
+    else{
+        return dailyRate*daysLate;
+    }
+    
+}
+
 int main () {
     cout << "--- SMART LIBRARY SYSTEM ---" << endl;
 
