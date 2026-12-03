@@ -3,39 +3,47 @@
 #include <vector>
 using namespace std;
 
+//Encapsulation (Parent class):
 class libraryItem {
-    private:
+    private: //variables made safe by putting under private 
     string title;
     string itemId;
 
     public:
+    //Constructor made with public variables
     libraryItem (string t, string id){
         title = t;
         itemId = id;
     }
 
-    string getTitle() const { return title;} 
-    string getItemid() const {return itemId;} 
+    string getTitle() const { return title;} //getter functions to access private data safely
+    string getItemid() const {return itemId;}
 
+
+    //Polymorphism being setup using virtual function
     virtual double calcFine (int dayslate) const = 0;
 
-    virtual ~libraryItem() {};
+    virtual ~libraryItem() {}; //virtual destructor: when a library item is deleted, memory is cleaned up properly
 };
 
+//Inheritance:
+//Child class 1: 
 class txtbook : public libraryItem {
     public: 
-    txtbook (string title, string itemId): libraryItem (title, itemId){}
+    txtbook (string title, string itemId): libraryItem (title, itemId){} //passing on values recieved by child class to the parent class 
 
-    double calcFine (int daysLate) const override {
-        return daysLate*1.50;
+    double calcFine (int daysLate) const override { //overriding the virtual function (polymorphsim)
+        return daysLate*1.50; //textbooks will have a standard fine of $1.50 per day
     }
 };
+
+//Child class 2:
 class refBook : public libraryItem {
     public:
     refBook (string title, string itemId) : libraryItem(title, itemId) {}
 
     double calcFine (int daysLate) const override {
-        return daysLate*5.00;
+        return daysLate*5.00; //reference books have a standard fine of $5.00 per day
     }
 };
 
@@ -65,6 +73,7 @@ int main () {
     else {
         item = new refBook(title, id);
     }
-    
+   
+
     
 }
