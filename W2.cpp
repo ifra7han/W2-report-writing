@@ -101,7 +101,32 @@ int main () {
     cout << "Item: " << item->getTitle() << "(ID: " << item->getItemid() << ")" << endl;
     cout << "Your calculated fine is: " << item->calcFine(daysLate) << endl;
 
-    delete item;  //Clears up memory
+    delete item;  //Clears up dynamic memory
+
+    cout << "Calculating total fines for multiple books" << endl;
+
+    int numBooks;
+    cout << "How many overdue books do you want to process?" << endl;
+    cin >> numBooks;
+
+    vector<int> overdueDaysList;
+    for (int i = 0; i < numBooks; i++)
+    {
+        int days;
+        cout << "Please enter days late for book " << (i+1) << ": " << endl;
+        cin >> days;
+        overdueDaysList.push_back(days);
+    }
+
+    double stdRate;
+
+    double totFines = calcFineTotal(overdueDaysList, stdRate);
+
+    cout << "Total fine pool calculated at " << "$" << stdRate << "is " << totFines << endl;
+
+    return 0;
+
+    
    
 
     
