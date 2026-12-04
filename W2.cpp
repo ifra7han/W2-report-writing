@@ -131,6 +131,17 @@ int main () {
     cout << "How many overdue books do you want to process?: ";
     cin >> numBooks;
 
+    while (cin.fail())
+    {
+        cout << "Invalid input! Please enter numbers only! " << endl;
+        cin.clear();    
+        cin.ignore(1000, '\n');
+
+        cin >> numBooks;
+    }
+
+
+
     vector<int> overdueDaysList;
     for (int i = 0; i < numBooks; i++)
     {
