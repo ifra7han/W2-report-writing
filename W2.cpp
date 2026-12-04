@@ -84,8 +84,11 @@ int main () {
     cin >> ws; //Clears unnecessary new lines in the input buffers
     getline(cin, title); 
 
-    cout << "Enter item id: " << endl;
-    cin >> title;
+    cout << "Enter item id: ";
+    cin >> id;
+
+    cout << "Enter days late ";
+    cin >> daysLate;
 
     libraryItem* item = nullptr;
 
@@ -113,12 +116,12 @@ int main () {
     for (int i = 0; i < numBooks; i++)
     {
         int days;
-        cout << "Please enter days late for book " << (i+1) << ": " << endl;
+        cout << "Please enter days late for book " << (i+1) << ": ";
         cin >> days;
         overdueDaysList.push_back(days);
     }
 
-    double stdRate;
+    double stdRate = 1.50;
 
     double totFines = calcFineTotal(overdueDaysList, stdRate);
 
