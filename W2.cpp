@@ -87,7 +87,7 @@ int main () {
     cout << "Enter item id: ";
     cin >> id;
 
-    cout << "Enter days late ";
+    cout << "Enter days late: ";
     cin >> daysLate;
 
     libraryItem* item = nullptr;
@@ -101,15 +101,16 @@ int main () {
     }
 
     cout << "Calculation result (OOP)" << endl;
-    cout << "Item: " << item->getTitle() << "(ID: " << item->getItemid() << ")" << endl;
+    cout << "Item: " << item->getTitle() << " (ID: " << item->getItemid() << ")" << endl;
     cout << "Your calculated fine is: " << item->calcFine(daysLate) << endl;
 
     delete item;  //Clears up dynamic memory
 
-    cout << "Calculating total fines for multiple books" << endl;
+    cout << "---Calculating total fines for multiple books---" << endl;
+    cout << endl;
 
     int numBooks;
-    cout << "How many overdue books do you want to process?" << endl;
+    cout << "How many overdue books do you want to process?";
     cin >> numBooks;
 
     vector<int> overdueDaysList;
@@ -125,7 +126,7 @@ int main () {
 
     double totFines = calcFineTotal(overdueDaysList, stdRate);
 
-    cout << "Total fine pool calculated at " << "$" << stdRate << "is " << totFines << endl;
+    cout << "Total fine pool calculated at " << "$" << stdRate << " is " << totFines << endl;
 
     return 0;
 
