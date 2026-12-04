@@ -77,8 +77,17 @@ int main () {
     string title, id;
     int daysLate;
 
-    cout << "Select item:\n 1. Textbook\n 2. Reference book\n 3. Enter choice (1,2 or 3): " << endl;
+    cout << "Select item:\n 1. Textbook\n 2. Reference book\n Enter choice (1 or 2): " << endl;
     cin >> choice;
+
+    while (cin.fail() || choice != 1 && choice != 2)
+    {
+        cout << "Invalid input! Please try again: " << endl;
+        cin.clear();    
+        cin.ignore(1000, '\n');
+
+        cin >> choice;
+    }
 
     cout << "Enter book title: " << endl;
     cin >> ws; //Clears unnecessary new lines in the input buffers
@@ -90,6 +99,15 @@ int main () {
     cout << "Enter days late: ";
     cin >> daysLate;
 
+    while (cin.fail())
+    {
+        cout << "Invalid input! Please enter numbers only! " << endl;
+        cin.clear();    
+        cin.ignore(1000, '\n');
+
+        cin >> daysLate;
+    }
+    
     libraryItem* item = nullptr;
 
     if (choice == 1) 
@@ -110,7 +128,7 @@ int main () {
     cout << endl;
 
     int numBooks;
-    cout << "How many overdue books do you want to process?";
+    cout << "How many overdue books do you want to process?: ";
     cin >> numBooks;
 
     vector<int> overdueDaysList;
@@ -126,7 +144,7 @@ int main () {
 
     double totFines = calcFineTotal(overdueDaysList, stdRate);
 
-    cout << "Total fine pool calculated at " << "$" << stdRate << " is " << totFines << endl;
+    cout << "Total fine pool calculated at a standard rate of " << "$" << stdRate << " is " << totFines << endl;
 
     return 0;
 
